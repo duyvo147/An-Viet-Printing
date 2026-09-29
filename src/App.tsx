@@ -1497,10 +1497,11 @@ const OrderForm = ({ initialOrder, orders = [], onSave, onCancel, userRole, onPr
     customerAddress: initialOrder?.customerAddress || '',
     customerTaxId: initialOrder?.customerTaxId || '',
     vatInvoiceCode: initialOrder?.vatInvoiceCode || '',
+    vatInvoiceDate: initialOrder?.vatInvoiceDate || '',
     status: initialOrder?.status || 'quote',
     paymentStatus: initialOrder?.paymentStatus || 'unpaid',
     paidAmount: initialOrder?.paidAmount || 0,
-    vatRate: initialOrder?.vatRate ?? 10,
+    vatRate: initialOrder?.vatRate ?? 8,
     items: initialOrder?.items || [{ name: '', unit: 'Cái', quantity: 1, price: 0, printingInfo: '', productionNote: '' }]
   });
 
@@ -1675,8 +1676,18 @@ const OrderForm = ({ initialOrder, orders = [], onSave, onCancel, userRole, onPr
                 <input 
                   type="text" 
                   className="w-full px-4 py-3 bg-slate-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500 font-mono"
+                  placeholder="Nhập mã hóa đơn..."
                   value={formData.vatInvoiceCode}
                   onChange={(e) => setFormData({ ...formData, vatInvoiceCode: e.target.value })}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-bold text-slate-700">Ngày xuất hóa đơn VAT</label>
+                <input 
+                  type="date" 
+                  className="w-full px-4 py-3 bg-slate-50 border-none rounded-xl focus:ring-2 focus:ring-indigo-500"
+                  value={formData.vatInvoiceDate}
+                  onChange={(e) => setFormData({ ...formData, vatInvoiceDate: e.target.value })}
                 />
               </div>
             </>
@@ -1833,15 +1844,36 @@ const OrderForm = ({ initialOrder, orders = [], onSave, onCancel, userRole, onPr
               <span className="text-lg font-semibold text-slate-900">{formatCurrency(subTotal)}</span>
             </div>
             <div className="flex justify-between items-center">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-slate-600 font-medium">Thuế VAT (%):</span>
                 <input 
                   type="number" 
+                  min="0"
+                  max="100"
+                  step="any"
                   disabled={isReadOnly}
-                  className="w-20 px-2 py-1 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm font-bold disabled:opacity-60"
+                  className="w-20 px-2 py-1 bg-white border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm font-bold text-center disabled:opacity-60"
                   value={formData.vatRate}
-                  onChange={(e) => setFormData({ ...formData, vatRate: Number(e.target.value) })}
+                  onChange={(e) => setFormData({ ...formData, vatRate: e.target.value === '' ? 0 : Number(e.target.value) })}
                 />
+                {!isReadOnly && (
+                  <div className="flex items-center gap-1">
+                    {[0, 8, 10].map((rate) => (
+                      <button
+                        key={rate}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, vatRate: rate })}
+                        className={`px-2 py-0.5 text-xs font-semibold rounded-md border transition-colors ${
+                          formData.vatRate === rate
+                            ? 'bg-indigo-600 text-white border-indigo-600'
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                        }`}
+                      >
+                        {rate}%
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
               <span className="text-lg font-semibold text-slate-900">{formatCurrency(vatAmount)}</span>
             </div>
@@ -2661,6 +2693,7 @@ const PriceCalculator = ({
   const [quantity, setQuantity] = useState(100);
   const [selectedProcessing, setSelectedProcessing] = useState<string[]>([]);
   const [printSide, setPrintSide] = useState<'1' | '2'>('1');
+  const [vatRate, setVatRate] = useState(8);
   
   const [dimensions, setDimensions] = useState({ width: 1000, height: 800 });
   const [isResizing, setIsResizing] = useState(false);
@@ -2738,7 +2771,7 @@ const PriceCalculator = ({
     });
 
     const subtotal = paperCost + printCost + processingCost;
-    const vat = subtotal * 0.1;
+    const vat = Math.round(subtotal * (vatRate / 100));
     const total = subtotal + vat;
 
     return {
@@ -2750,7 +2783,7 @@ const PriceCalculator = ({
       total,
       unitPrice: total / quantity
     };
-  }, [paperId, sizeId, isCustomSize, customWidth, customHeight, quantity, selectedProcessing, printSide, paperTypes, postProcessing, printConfig]);
+  }, [paperId, sizeId, isCustomSize, customWidth, customHeight, quantity, selectedProcessing, printSide, paperTypes, postProcessing, printConfig, vatRate]);
 
   const handleAddPaper = () => {
     if (!newPaper.name) return;
@@ -2996,8 +3029,32 @@ const PriceCalculator = ({
               <span>Gia công</span>
               <span className="font-bold text-white text-base">{formatCurrency(calculation.processingCost)}</span>
             </div>
-            <div className="flex justify-between text-indigo-100 pb-2 border-b border-white/10">
-              <span>VAT (10%)</span>
+            <div className="flex justify-between items-center text-indigo-100 pb-2 border-b border-white/10">
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <span>Thuế VAT:</span>
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+                  value={vatRate}
+                  onChange={(e) => setVatRate(e.target.value === '' ? 0 : Number(e.target.value))}
+                  className="w-12 px-1 py-0.5 bg-white/20 border border-white/30 rounded text-xs font-bold text-white text-center focus:outline-none focus:bg-white/30"
+                />
+                <span className="text-xs">%</span>
+                <div className="flex items-center gap-0.5 ml-1">
+                  {[0, 8, 10].map(r => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setVatRate(r)}
+                      className={`px-1.5 py-0.5 text-[10px] font-bold rounded transition-colors ${vatRate === r ? 'bg-white text-indigo-700' : 'bg-white/20 text-white hover:bg-white/30'}`}
+                    >
+                      {r}%
+                    </button>
+                  ))}
+                </div>
+              </div>
               <span className="font-bold text-white text-base">{formatCurrency(calculation.vat)}</span>
             </div>
           </div>
@@ -3826,6 +3883,9 @@ export default function App() {
         if (editingOrder.vatInvoiceCode !== data.vatInvoiceCode) {
           changes.push(`mã VAT: ${editingOrder.vatInvoiceCode || 'trống'} -> ${data.vatInvoiceCode || 'trống'}`);
         }
+        if (editingOrder.vatInvoiceDate !== data.vatInvoiceDate) {
+          changes.push(`ngày VAT: ${editingOrder.vatInvoiceDate || 'trống'} -> ${data.vatInvoiceDate || 'trống'}`);
+        }
 
         // Track production note changes
         data.items.forEach((item: any, index: number) => {
@@ -4139,6 +4199,7 @@ export default function App() {
                       paymentStatus: 'unpaid',
                       paidAmount: 0,
                       vatInvoiceCode: '',
+                      vatInvoiceDate: '',
                     } as any : undefined}
                     onSave={(data) => {
                       handleSaveOrder(data);
