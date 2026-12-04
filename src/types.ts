@@ -109,3 +109,59 @@ export interface PrintConfig {
   bankAccountName?: string;
   bankAccountNumber?: string;
 }
+
+export type ContractType = 'principle' | 'printing';
+
+export interface ContractClause {
+  title: string;
+  content: string;
+}
+
+export interface ContractQuotationSnapshot {
+  items: OrderItem[];
+  subTotal: number;
+  vatRate: number;
+  vatAmount: number;
+  totalAmount: number;
+}
+
+export interface Contract {
+  id: string;
+  contractNumber: string;
+  contractType: ContractType;
+  contractDate: string;
+  location: string;
+  orderId: string;
+  orderCode: string;
+  partyAName: string;
+  partyAAddress: string;
+  partyATaxId: string;
+  partyAPhone: string;
+  partyARepresentative: string;
+  partyAPosition: string;
+  partyABankAccount?: string;
+  partyABankName?: string;
+  partyBName: string;
+  partyBAddress: string;
+  partyBTaxId: string;
+  partyBPhone: string;
+  partyBEmail: string;
+  partyBRepresentative: string;
+  partyBPosition: string;
+  partyBBankAccount: string;
+  partyBBankName: string;
+  partyBBankOwner: string;
+  effectiveDuration?: string;
+  deliveryTime: string;
+  deliveryAddress: string;
+  depositPercent: number;
+  paymentTermDays: number;
+  clauses: ContractClause[];
+  includeQuotationAttachment: boolean;
+  pageBreakBeforeAttachment: boolean;
+  quotationSnapshot: ContractQuotationSnapshot;
+  createdBy: string;
+  createdAt: Timestamp;
+  updatedAt: Timestamp;
+}
+

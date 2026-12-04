@@ -129,6 +129,40 @@
         "tier3Discount": { "type": "number" }
       },
       "required": ["basePrice1Side", "basePrice2Sides"]
+    },
+    "Contract": {
+      "title": "Contract",
+      "description": "Printing or framework contract generated from an order quotation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "contractNumber": { "type": "string", "maxLength": 100 },
+        "contractType": { "type": "string", "enum": ["principle", "printing"] },
+        "contractDate": { "type": "string", "maxLength": 30 },
+        "location": { "type": "string", "maxLength": 100 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderCode": { "type": "string", "maxLength": 100 },
+        "partyAName": { "type": "string", "maxLength": 300 },
+        "partyAAddress": { "type": "string", "maxLength": 500 },
+        "partyATaxId": { "type": "string", "maxLength": 50 },
+        "partyAPhone": { "type": "string", "maxLength": 50 },
+        "partyARepresentative": { "type": "string", "maxLength": 200 },
+        "partyAPosition": { "type": "string", "maxLength": 200 },
+        "partyBName": { "type": "string", "maxLength": 300 },
+        "partyBAddress": { "type": "string", "maxLength": 500 },
+        "partyBTaxId": { "type": "string", "maxLength": 50 },
+        "partyBPhone": { "type": "string", "maxLength": 50 },
+        "partyBEmail": { "type": "string", "maxLength": 200 },
+        "partyBRepresentative": { "type": "string", "maxLength": 200 },
+        "partyBPosition": { "type": "string", "maxLength": 200 },
+        "partyBBankAccount": { "type": "string", "maxLength": 100 },
+        "partyBBankName": { "type": "string", "maxLength": 200 },
+        "partyBBankOwner": { "type": "string", "maxLength": 200 },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contractNumber", "contractType", "contractDate", "partyAName", "partyBName", "createdBy"]
     }
   },
   "firestore": {
@@ -159,6 +193,10 @@
     "/settings_print_config/main": {
       "schema": "PrintConfig",
       "description": "Main printing configuration"
+    },
+    "/contracts/{contractId}": {
+      "schema": "Contract",
+      "description": "Printing and principle contract documents"
     }
   }
 }

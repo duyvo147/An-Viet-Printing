@@ -135,6 +135,27 @@ service cloud.firestore {
              data.timestamp is timestamp;
     }
 
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidContract(data) {
+      return hasRequiredFields(['contractNumber', 'contractType', 'contractDate', 'partyAName', 'partyBName', 'createdBy']) &&
+             data.contractNumber is string && data.contractNumber.size() > 0 && data.contractNumber.size() <= 100 &&
+             data.contractType in ['principle', 'printing'] &&
+             data.contractDate is string && data.contractDate.size() > 0 && data.contractDate.size() <= 30 &&
+             data.partyAName is string && data.partyAName.size() > 0 && data.partyAName.size() <= 300 &&
+             data.partyBName is string && data.partyBName.size() > 0 && data.partyBName.size() <= 300 &&
+             data.createdBy is string && data.createdBy.size() <= 128 &&
+             (!('orderId' in data) || (data.orderId is string && data.orderId.size() <= 128)) &&
+             (!('orderCode' in data) || (data.orderCode is string && data.orderCode.size() <= 100)) &&
+             (!('partyAAddress' in data) || (data.partyAAddress is string && data.partyAAddress.size() <= 500)) &&
+             (!('partyATaxId' in data) || (data.partyATaxId is string && data.partyATaxId.size() <= 50)) &&
+             (!('partyAPhone' in data) || (data.partyAPhone is string && data.partyAPhone.size() <= 50)) &&
+             (!('partyARepresentative' in data) || (data.partyARepresentative is string && data.partyARepresentative.size() <= 200)) &&
+             (!('partyAPosition' in data) || (data.partyAPosition is string && data.partyAPosition.size() <= 200));
+    }
+
     function isValidSupplierOrder(data) {
       return hasRequiredFields(['supplierName', 'totalAmount', 'status', 'paymentStatus', 'createdBy', 'materialType']) &&
              data.supplierName is string && data.supplierName.size() > 0 && data.supplierName.size() < 200 &&
@@ -213,6 +234,16 @@ service cloud.firestore {
     match /settings_print_config/{configId} {
       allow read: if isAuthenticated();
       allow write: if isAdmin();
+    }
+
+    match /contracts/{contractId} {
+      allow read: if isAuthenticated();
+      allow create: if isApprovedUser() && isValidId(contractId) && isValidContract(request.resource.data) &&
+                    request.resource.data.createdBy == request.auth.uid;
+      allow update: if isApprovedUser() && isValidId(contractId) && isValidContract(request.resource.data) &&
+                    request.resource.data.createdBy == resource.data.createdBy &&
+                    (isAdmin() || isStaff() || isOwner(resource.data.createdBy));
+      allow delete: if isAdmin() && isValidId(contractId);
     }
 
     // Default deny

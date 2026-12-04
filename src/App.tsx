@@ -36,7 +36,9 @@ import {
   Trash2,
   Calculator,
   Settings,
-  Copy
+  Copy,
+  ScrollText,
+  ChevronDown
 } from 'lucide-react';
 import { 
   BarChart, 
@@ -59,7 +61,8 @@ import { twMerge } from 'tailwind-merge';
 
 import { auth, db, loginWithGoogle, logout, handleFirestoreError, OperationType } from './firebase';
 import ErrorBoundary from './components/ErrorBoundary';
-import { UserRole, UserProfile, Order, ActivityLog, OrderStatus, PaymentStatus, OrderItem, SupplierOrder, SupplierOrderStatus, MaterialType, PaperType, PostProcessingType, PrintConfig } from './types';
+import { ContractsPage } from './components/ContractsPage';
+import { UserRole, UserProfile, Order, ActivityLog, OrderStatus, PaymentStatus, OrderItem, SupplierOrder, SupplierOrderStatus, MaterialType, PaperType, PostProcessingType, PrintConfig, Contract } from './types';
 
 // --- Utility ---
 function cn(...inputs: ClassValue[]) {
@@ -1598,6 +1601,14 @@ const OrderForm = ({ initialOrder, orders = [], onSave, onCancel, userRole, onPr
                 <CreditCard className="w-5 h-5" />
                 <span className="text-sm font-bold">Thanh toán</span>
               </button>
+              <Link
+                to={`/contracts?orderId=${initialOrder.id}`}
+                className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all flex items-center gap-2 px-3"
+                title="Tạo hợp đồng từ báo giá / đơn hàng này"
+              >
+                <ScrollText className="w-5 h-5" />
+                <span className="text-sm font-bold">Hợp đồng</span>
+              </Link>
             </>
           )}
           <button onClick={onCancel} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
@@ -3634,6 +3645,7 @@ export default function App() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [printOrder, setPrintOrder] = useState<{ order: Order, type: 'quote' | 'delivery' | 'payment_request' } | null>(null);
   const [supplierOrders, setSupplierOrders] = useState<SupplierOrder[]>([]);
+  const [contracts, setContracts] = useState<Contract[]>([]);
   const [logs, setLogs] = useState<ActivityLog[]>([]);
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [editingOrder, setEditingOrder] = useState<Order | null>(null);
@@ -3641,6 +3653,7 @@ export default function App() {
   const [editingSupplierOrder, setEditingSupplierOrder] = useState<SupplierOrder | null>(null);
   const [isSidebarOpen, setSidebarOpen] = useState(true);
   const [isCalculatorOpen, setCalculatorOpen] = useState(false);
+  const [isContractsMenuOpen, setContractsMenuOpen] = useState(true);
   
   // Pricing settings
   const [paperTypes, setPaperTypes] = useState<PaperType[]>([]);
@@ -3829,7 +3842,15 @@ export default function App() {
       if (error.message.includes('blocked')) setIsFirebaseBlocked(true);
     });
 
-    return () => { unsubOrders(); unsubLogs(); unsubUsers(); unsubSuppliers(); };
+    const qContracts = query(collection(db, 'contracts'), orderBy('createdAt', 'desc'));
+    const unsubContracts = onSnapshot(qContracts, (snapshot) => {
+      setContracts(snapshot.docs.map(d => ({ id: d.id, ...d.data() } as Contract)));
+    }, (error: any) => {
+      console.error('Contracts snapshot error:', error);
+      if (error.message.includes('blocked')) setIsFirebaseBlocked(true);
+    });
+
+    return () => { unsubOrders(); unsubLogs(); unsubUsers(); unsubSuppliers(); unsubContracts(); };
   }, [user, profile]);
 
   const logActivity = async (action: string, details: string) => {
@@ -3994,6 +4015,53 @@ export default function App() {
     }
   };
 
+  const handleSaveContract = async (
+    contractData: Omit<Contract, 'id' | 'createdAt' | 'updatedAt' | 'createdBy'>,
+    existingId?: string
+  ) => {
+    const path = 'contracts';
+    try {
+      if (existingId) {
+        const existing = contracts.find(c => c.id === existingId);
+        await updateDoc(doc(db, path, existingId), {
+          ...contractData,
+          createdBy: existing?.createdBy || user?.uid,
+          updatedAt: serverTimestamp(),
+        });
+        await logActivity(
+          'cập nhật hợp đồng',
+          `Cập nhật ${contractData.contractType === 'principle' ? 'Hợp đồng Nguyên tắc' : 'Hợp đồng in ấn'} số ${contractData.contractNumber} (${contractData.partyAName})`
+        );
+        return existingId;
+      } else {
+        const docRef = await addDoc(collection(db, path), {
+          ...contractData,
+          createdBy: user?.uid,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+        await logActivity(
+          'tạo hợp đồng mới',
+          `Tạo ${contractData.contractType === 'principle' ? 'Hợp đồng Nguyên tắc' : 'Hợp đồng in ấn'} số ${contractData.contractNumber} (${contractData.partyAName})`
+        );
+        return docRef.id;
+      }
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, path);
+    }
+  };
+
+  const handleDeleteContract = async (contractId: string) => {
+    const path = 'contracts';
+    try {
+      const target = contracts.find(c => c.id === contractId);
+      await deleteDoc(doc(db, path, contractId));
+      await logActivity('xóa hợp đồng', `Xóa hợp đồng ${target?.contractNumber || contractId} (${target?.partyAName || ''})`);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, path);
+    }
+  };
+
   const handleUpdateUserRole = async (uid: string, role: UserRole) => {
     const path = 'users';
     try {
@@ -4126,6 +4194,62 @@ export default function App() {
                   <>
                     <SidebarItem to="/orders/new" icon={Plus} label="Tạo đơn hàng" active={location.pathname === '/orders/new'} />
                     <SidebarItem to="/payment-request" icon={CreditCard} label="Đề nghị thanh toán" active={location.pathname === '/payment-request'} />
+                    <div className="space-y-1">
+                      <button
+                        type="button"
+                        onClick={() => setContractsMenuOpen(!isContractsMenuOpen)}
+                        className={cn(
+                          "w-full flex items-center justify-between px-4 py-3 rounded-lg transition-all duration-200 group cursor-pointer",
+                          location.pathname.startsWith('/contracts')
+                            ? "bg-indigo-600 text-white shadow-lg shadow-indigo-200"
+                            : "text-slate-600 hover:bg-slate-100 hover:text-indigo-600"
+                        )}
+                      >
+                        <span className="flex items-center gap-3">
+                          <ScrollText
+                            className={cn(
+                              "w-5 h-5",
+                              location.pathname.startsWith('/contracts') ? "text-white" : "text-slate-400 group-hover:text-indigo-600"
+                            )}
+                          />
+                          <span className="font-medium">Hợp đồng</span>
+                        </span>
+                        <ChevronDown
+                          className={cn(
+                            "w-4 h-4 transition-transform duration-200",
+                            isContractsMenuOpen ? "rotate-180" : "",
+                            location.pathname.startsWith('/contracts') ? "text-white" : "text-slate-400"
+                          )}
+                        />
+                      </button>
+
+                      {isContractsMenuOpen && (
+                        <div className="pl-9 pr-2 space-y-1">
+                          <Link
+                            to="/contracts?type=principle"
+                            className={cn(
+                              "block px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                              location.pathname === '/contracts' && (!location.search.includes('type=printing'))
+                                ? "bg-indigo-50 text-indigo-700 font-semibold"
+                                : "text-slate-600 hover:bg-slate-100 hover:text-indigo-600"
+                            )}
+                          >
+                            Hợp đồng Nguyên tắc
+                          </Link>
+                          <Link
+                            to="/contracts?type=printing"
+                            className={cn(
+                              "block px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                              location.pathname === '/contracts' && location.search.includes('type=printing')
+                                ? "bg-indigo-50 text-indigo-700 font-semibold"
+                                : "text-slate-600 hover:bg-slate-100 hover:text-indigo-600"
+                            )}
+                          >
+                            Hợp đồng in ấn
+                          </Link>
+                        </div>
+                      )}
+                    </div>
                     <SidebarItem icon={Calculator} label="Tính giá in" onClick={() => setCalculatorOpen(!isCalculatorOpen)} />
                     <SidebarItem to="/suppliers" icon={Truck} label="Nhà cung cấp" active={location.pathname.startsWith('/suppliers')} />
                   </>
@@ -4228,6 +4352,17 @@ export default function App() {
                 <Route path="/payment-request" element={
                   profile?.role === 'production' ? <Navigate to="/orders" /> :
                   <PaymentRequestTool orders={orders} onPrint={(order, type) => setPrintOrder({ order, type })} />
+                } />
+                <Route path="/contracts" element={
+                  profile?.role === 'production' ? <Navigate to="/orders" /> :
+                  <ContractsPage
+                    orders={orders}
+                    contracts={contracts}
+                    printConfig={printConfig}
+                    userRole={profile?.role}
+                    onSaveContract={handleSaveContract}
+                    onDeleteContract={handleDeleteContract}
+                  />
                 } />
                 <Route path="/suppliers" element={
                   profile?.role === 'production' ? <Navigate to="/orders" /> :
