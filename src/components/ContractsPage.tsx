@@ -499,25 +499,23 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
     const attachmentHtml = includeQuotationAttachment
       ? `
       ${pageBreakBeforeAttachment ? '<br clear="all" style="page-break-before: always;" />' : '<hr style="margin: 24px 0;" />'}
-      <div style="margin-top: 16px;">
-        <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #ea580c; padding-bottom: 8px; margin-bottom: 14px;">
-          <div>
-            <p style="margin: 0; font-weight: bold; font-size: 14px; text-transform: uppercase;">${partyBName}</p>
-            <p style="margin: 2px 0; font-size: 12px;">Địa chỉ: ${partyBAddress}</p>
-            ${partyBEmail ? `<p style="margin: 2px 0; font-size: 12px;">Email: ${partyBEmail}</p>` : ''}
-          </div>
+      <div style="margin-top: 16px; font-family: 'Times New Roman', Times, serif;">
+        <div style="border-bottom: 2px solid #ea580c; padding-bottom: 8px; margin-bottom: 14px;">
+          <p style="margin: 0; font-weight: bold; font-size: 13pt; text-transform: uppercase;">${partyBName}</p>
+          <p style="margin: 2px 0; font-size: 12pt;">Địa chỉ / Xưởng in: ${partyBAddress}</p>
+          ${partyBEmail ? `<p style="margin: 2px 0; font-size: 12pt;">Email: ${partyBEmail}</p>` : ''}
         </div>
-        <h2 style="text-align: center; font-size: 16px; font-weight: bold; margin: 10px 0 4px 0; text-transform: uppercase;">
+        <h2 style="text-align: center; font-size: 14pt; font-weight: bold; margin: 10px 0 4px 0; text-transform: uppercase;">
           PHỤ LỤC HỢP ĐỒNG - BẢNG BÁO GIÁ ĐÍNH KÈM
         </h2>
-        <p style="text-align: center; font-size: 12px; font-style: italic; margin: 0 0 14px 0;">
+        <p style="text-align: center; font-size: 12pt; font-style: italic; margin: 0 0 14px 0;">
           (Đính kèm Hợp đồng số: ${contractNumber} - Mã báo giá/đơn hàng: ${orderCode || '---'})
         </p>
-        <p style="margin: 3px 0;"><strong>Khách hàng (Bên A):</strong> ${partyAName}</p>
-        ${partyAAddress ? `<p style="margin: 3px 0;"><strong>Địa chỉ:</strong> ${partyAAddress}</p>` : ''}
-        ${partyATaxId ? `<p style="margin: 3px 0;"><strong>Mã số thuế:</strong> ${partyATaxId}</p>` : ''}
-        ${partyAPhone ? `<p style="margin: 3px 0;"><strong>Điện thoại:</strong> ${partyAPhone}</p>` : ''}
-        <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px;">
+        <p style="margin: 3px 0; font-size: 13pt;"><strong>Khách hàng (Bên A):</strong> ${partyAName}</p>
+        ${partyAAddress ? `<p style="margin: 3px 0; font-size: 13pt;"><strong>Địa chỉ:</strong> ${partyAAddress}</p>` : ''}
+        ${partyATaxId ? `<p style="margin: 3px 0; font-size: 13pt;"><strong>Mã số thuế:</strong> ${partyATaxId}</p>` : ''}
+        ${partyAPhone ? `<p style="margin: 3px 0; font-size: 13pt;"><strong>Điện thoại:</strong> ${partyAPhone}</p>` : ''}
+        <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12pt; font-family: 'Times New Roman', Times, serif;">
           <thead>
             <tr style="background-color: #f3f4f6;">
               <th style="border: 1px solid #333; padding: 6px; width: 6%;">STT</th>
@@ -532,21 +530,21 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
             ${itemsRowsHtml}
           </tbody>
         </table>
-        <div style="margin-top: 12px; text-align: right; font-size: 13px;">
+        <div style="margin-top: 12px; text-align: right; font-size: 13pt;">
           <p style="margin: 3px 0;">Tạm tính: <strong>${formatNumberDots(quotationSnapshot.subTotal)} VNĐ</strong></p>
           <p style="margin: 3px 0;">Thuế GTGT (${quotationSnapshot.vatRate}%): <strong>${formatNumberDots(quotationSnapshot.vatAmount)} VNĐ</strong></p>
-          <p style="margin: 6px 0; font-size: 14px;">TỔNG CỘNG THANH TOÁN: <strong>${formatNumberDots(quotationSnapshot.totalAmount)} VNĐ</strong></p>
-          <p style="margin: 4px 0; font-style: italic;">(Bằng chữ: ${numberToVietnameseWords(quotationSnapshot.totalAmount)})</p>
+          <p style="margin: 6px 0; font-size: 13.5pt;">TỔNG CỘNG THANH TOÁN: <strong>${formatNumberDots(quotationSnapshot.totalAmount)} VNĐ</strong></p>
+          <p style="margin: 4px 0; font-size: 12.5pt; font-style: italic;">(Bằng chữ: ${numberToVietnameseWords(quotationSnapshot.totalAmount)})</p>
         </div>
-        <table style="width: 100%; margin-top: 28px; border: none;">
+        <table style="width: 100%; margin-top: 28px; border: none; font-size: 13pt; font-family: 'Times New Roman', Times, serif;">
           <tr>
             <td style="width: 50%; text-align: center; vertical-align: top;">
               <strong>XÁC NHẬN CỦA BÊN A</strong><br/>
-              <span style="font-size: 11px; font-style: italic;">(Ký, ghi rõ họ tên và đóng dấu)</span>
+              <span style="font-size: 12pt; font-style: italic;">(Ký, ghi rõ họ tên và đóng dấu)</span>
             </td>
             <td style="width: 50%; text-align: center; vertical-align: top;">
               <strong>XÁC NHẬN CỦA BÊN B</strong><br/>
-              <span style="font-size: 11px; font-style: italic;">(Ký, ghi rõ họ tên và đóng dấu)</span>
+              <span style="font-size: 12pt; font-style: italic;">(Ký, ghi rõ họ tên và đóng dấu)</span>
             </td>
           </tr>
         </table>
@@ -560,6 +558,7 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
         <meta charset="utf-8" />
         <title>${titleText} - ${contractNumber}</title>
         <style>
+          @page { size: A4; margin: 2cm 1.8cm 2cm 2.5cm; }
           body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.45; color: #111; }
           p { margin: 4px 0; }
         </style>
@@ -567,14 +566,14 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
       <body>
         <div style="text-align: center;">
           <p style="font-weight: bold; font-size: 13pt; margin: 0;">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
-          <p style="font-weight: bold; font-size: 12pt; margin: 2px 0;">Độc lập - Tự do - Hạnh phúc</p>
-          <p style="margin: 2px 0;">---***---</p>
-          <h1 style="font-size: 16pt; font-weight: bold; margin: 14px 0 4px 0;">${titleText}</h1>
-          <p style="font-style: italic; margin: 0;">${subTitleText}</p>
-          <p style="font-weight: bold; margin: 4px 0 12px 0;">Số: ${contractNumber}</p>
+          <p style="font-weight: bold; font-size: 13.5pt; margin: 2px 0;">Độc lập - Tự do - Hạnh phúc</p>
+          <p style="margin: 2px 0; font-size: 12pt;">---***---</p>
+          <h1 style="font-size: 15.5pt; font-weight: bold; margin: 14px 0 4px 0;">${titleText}</h1>
+          <p style="font-style: italic; font-size: 13pt; margin: 0;">${subTitleText}</p>
+          <p style="font-weight: bold; font-size: 13pt; margin: 4px 0 12px 0;">Số: ${contractNumber}</p>
         </div>
 
-        <div style="font-style: italic; font-size: 12pt; margin-bottom: 10px;">
+        <div style="font-style: italic; font-size: 13pt; margin-bottom: 10px; text-align: justify;">
           <p>- Căn cứ Bộ luật Dân sự số 91/2015/QH13 được Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam thông qua ngày 24/11/2015;</p>
           <p>- Căn cứ Luật Thương mại số 36/2005/QH11 được Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam thông qua ngày 14/06/2005;</p>
           <p>- Căn cứ nhu cầu và năng lực thực tế của hai bên.</p>
@@ -602,17 +601,17 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
 
         ${clausesHtml}
 
-        <table style="width: 100%; margin-top: 28px; border: none;">
+        <table style="width: 100%; margin-top: 28px; border: none; font-size: 13pt; font-family: 'Times New Roman', Times, serif;">
           <tr>
             <td style="width: 50%; text-align: center; vertical-align: top;">
               <strong>ĐẠI DIỆN BÊN A</strong><br/>
-              <span style="font-size: 11pt; font-style: italic;">(Ký, ghi rõ họ tên và đóng dấu)</span>
+              <span style="font-size: 12pt; font-style: italic;">(Ký, ghi rõ họ tên và đóng dấu)</span>
               <div style="height: 75px;"></div>
               <strong>${partyARepresentative || ''}</strong>
             </td>
             <td style="width: 50%; text-align: center; vertical-align: top;">
               <strong>ĐẠI DIỆN BÊN B</strong><br/>
-              <span style="font-size: 11pt; font-style: italic;">(Ký, ghi rõ họ tên và đóng dấu)</span>
+              <span style="font-size: 12pt; font-style: italic;">(Ký, ghi rõ họ tên và đóng dấu)</span>
               <div style="height: 75px;"></div>
               <strong>${partyBRepresentative || ''}</strong>
             </td>
@@ -638,76 +637,76 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
 
   const renderContractDocument = (forPrintModal = false) => (
     <div
-      className={`bg-white text-slate-900 font-serif leading-relaxed ${
+      className={`bg-white text-slate-900 font-times leading-[1.45] ${
         forPrintModal
-          ? 'max-w-[900px] mx-auto p-2 print:p-0 print:max-w-none print:w-full'
+          ? 'max-w-[900px] mx-auto p-4 print:px-[10mm] print:py-[4mm] print:max-w-none print:w-full'
           : 'p-8 md:p-12 rounded-2xl border border-slate-200 shadow-sm'
       }`}
     >
       {/* Phần 1: Nội dung Hợp đồng */}
-      <div className="space-y-4 text-[14px]">
-        <div className="text-center space-y-1">
-          <p className="font-bold uppercase tracking-wide text-[15px]">
+      <div className="space-y-3 text-[13pt]">
+        <div className="text-center space-y-0.5">
+          <p className="font-bold uppercase tracking-wide text-[13pt]">
             CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
           </p>
-          <p className="font-bold text-[14px]">Độc lập - Tự do - Hạnh phúc</p>
-          <p className="text-xs tracking-widest text-slate-600">---***---</p>
+          <p className="font-bold text-[13.5pt]">Độc lập - Tự do - Hạnh phúc</p>
+          <div className="w-44 mx-auto border-b border-slate-900 pt-1" />
 
-          <div className="pt-4 pb-2">
-            <h2 className="text-xl font-bold uppercase tracking-wide text-slate-900">
+          <div className="pt-5 pb-2">
+            <h2 className="text-[15.5pt] font-bold uppercase tracking-wide text-slate-900">
               {contractType === 'principle' ? 'HỢP ĐỒNG NGUYÊN TẮC' : 'HỢP ĐỒNG IN ẤN'}
             </h2>
-            <p className="italic text-slate-700 text-[13px] mt-0.5">
+            <p className="italic text-slate-800 text-[13pt] mt-0.5">
               {contractType === 'principle'
                 ? '(V/v: Cung cấp dịch vụ thiết kế, in ấn và gia công thành phẩm)'
                 : '(V/v: Thực hiện in ấn và gia công ấn phẩm theo yêu cầu)'}
             </p>
-            <p className="font-bold mt-1.5 text-[14px]">Số: {contractNumber || '.../HĐ-AVS'}</p>
+            <p className="font-bold mt-1.5 text-[13pt]">Số: {contractNumber || '.../HĐ-AVS'}</p>
           </div>
         </div>
 
-        <div className="italic text-[13px] space-y-1 text-slate-800">
+        <div className="italic text-[13pt] space-y-1 text-slate-900 text-justify">
           <p>- Căn cứ Bộ luật Dân sự số 91/2015/QH13 được Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam thông qua ngày 24/11/2015;</p>
           <p>- Căn cứ Luật Thương mại số 36/2005/QH11 được Quốc hội nước Cộng hòa Xã hội Chủ nghĩa Việt Nam thông qua ngày 14/06/2005;</p>
           <p>- Căn cứ vào nhu cầu và năng lực thực tế của hai bên.</p>
         </div>
 
-        <p className="pt-1">
-          Hôm nay, <span className="font-semibold">{formatDateVietnamese(contractDate)}</span>, tại{' '}
-          <span className="font-semibold">{location || 'TP. Hồ Chí Minh'}</span>, chúng tôi gồm có:
+        <p className="pt-1 text-[13pt]">
+          Hôm nay, <span className="font-bold">{formatDateVietnamese(contractDate)}</span>, tại{' '}
+          <span className="font-bold">{location || 'TP. Hồ Chí Minh'}</span>, chúng tôi gồm có:
         </p>
 
         {/* Thông tin Bên A */}
-        <div className="space-y-1 pt-1">
+        <div className="space-y-1 pt-1 text-[13pt]">
           <p className="font-bold uppercase text-slate-900">
             BÊN A (BÊN ĐẶT HÀNG): {partyAName || '................................................................................'}
           </p>
           <div className="pl-2 space-y-0.5">
             <p>
-              <span className="font-medium">Địa chỉ:</span>{' '}
+              <span className="font-normal">Địa chỉ:</span>{' '}
               {partyAAddress || '........................................................................................'}
             </p>
             <div className="flex flex-wrap gap-x-8 gap-y-0.5">
               <p>
-                <span className="font-medium">Mã số thuế:</span> {partyATaxId || '........................'}
+                <span className="font-normal">Mã số thuế:</span> {partyATaxId || '........................'}
               </p>
               <p>
-                <span className="font-medium">Điện thoại:</span> {partyAPhone || '........................'}
+                <span className="font-normal">Điện thoại:</span> {partyAPhone || '........................'}
               </p>
             </div>
             {(partyABankAccount || partyABankName) && (
               <p>
-                <span className="font-medium">Tài khoản số:</span> {partyABankAccount || '................'}{' '}
+                <span className="font-normal">Tài khoản số:</span> {partyABankAccount || '................'}{' '}
                 {partyABankName ? `tại ${partyABankName}` : ''}
               </p>
             )}
             <div className="flex flex-wrap gap-x-8 gap-y-0.5">
               <p>
-                <span className="font-medium">Đại diện bởi:</span>{' '}
+                <span className="font-normal">Đại diện bởi:</span>{' '}
                 <span className="font-bold">{partyARepresentative || '................................'}</span>
               </p>
               <p>
-                <span className="font-medium">Chức vụ:</span>{' '}
+                <span className="font-normal">Chức vụ:</span>{' '}
                 <span className="font-bold">{partyAPosition || '................'}</span>
               </p>
             </div>
@@ -715,53 +714,53 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
         </div>
 
         {/* Thông tin Bên B */}
-        <div className="space-y-1 pt-1">
+        <div className="space-y-1 pt-1 text-[13pt]">
           <p className="font-bold uppercase text-slate-900">BÊN B (BÊN CUNG CẤP): {partyBName}</p>
           <div className="pl-2 space-y-0.5">
             <p>
-              <span className="font-medium">Địa chỉ:</span> {partyBAddress}
+              <span className="font-normal">Địa chỉ:</span> {partyBAddress}
             </p>
             <div className="flex flex-wrap gap-x-8 gap-y-0.5">
               <p>
-                <span className="font-medium">Mã số thuế:</span> {partyBTaxId || '........................'}
+                <span className="font-normal">Mã số thuế:</span> {partyBTaxId || '........................'}
               </p>
               <p>
-                <span className="font-medium">Điện thoại:</span> {partyBPhone || '........................'}
+                <span className="font-normal">Điện thoại:</span> {partyBPhone || '........................'}
               </p>
               {partyBEmail && (
                 <p>
-                  <span className="font-medium">Email:</span> {partyBEmail}
+                  <span className="font-normal">Email:</span> {partyBEmail}
                 </p>
               )}
             </div>
             <p>
-              <span className="font-medium">Tài khoản số:</span>{' '}
-              <span className="font-bold font-mono">{partyBBankAccount}</span> tại{' '}
+              <span className="font-normal">Tài khoản số:</span>{' '}
+              <span className="font-bold">{partyBBankAccount}</span> tại{' '}
               <span className="font-bold">{partyBBankName}</span> (Chủ TK: {partyBBankOwner})
             </p>
             <div className="flex flex-wrap gap-x-8 gap-y-0.5">
               <p>
-                <span className="font-medium">Đại diện bởi:</span>{' '}
+                <span className="font-normal">Đại diện bởi:</span>{' '}
                 <span className="font-bold">{partyBRepresentative || '................................'}</span>
               </p>
               <p>
-                <span className="font-medium">Chức vụ:</span>{' '}
+                <span className="font-normal">Chức vụ:</span>{' '}
                 <span className="font-bold">{partyBPosition || 'Giám đốc'}</span>
               </p>
             </div>
           </div>
         </div>
 
-        <p className="italic pt-1">
+        <p className="italic pt-1 text-[13pt]">
           Sau khi bàn bạc, hai bên thống nhất ký kết {contractType === 'principle' ? 'Hợp đồng nguyên tắc' : 'Hợp đồng in ấn'} với các điều khoản sau:
         </p>
 
         {/* Các điều khoản */}
-        <div className="space-y-3 pt-1">
+        <div className="space-y-3 pt-1 text-[13pt]">
           {clauses.map((clause, idx) => (
             <div key={idx} className="space-y-1">
-              <h3 className="font-bold text-slate-900 uppercase text-[14px]">{clause.title}</h3>
-              <div className="space-y-1 text-justify">
+              <h3 className="font-bold text-slate-900 uppercase text-[13pt]">{clause.title}</h3>
+              <div className="space-y-1 text-justify leading-[1.45]">
                 {clause.content.split('\n').map((line, lIdx) => (
                   <p key={lIdx}>{line}</p>
                 ))}
@@ -771,16 +770,16 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
         </div>
 
         {/* Chữ ký hợp đồng */}
-        <div className="grid grid-cols-2 gap-8 pt-8 pb-6 text-center">
+        <div className="grid grid-cols-2 gap-8 pt-8 pb-6 text-center text-[13pt]">
           <div>
             <p className="font-bold uppercase">ĐẠI DIỆN BÊN A</p>
-            <p className="text-xs italic text-slate-600">(Ký, ghi rõ họ tên và đóng dấu)</p>
+            <p className="text-[12pt] italic text-slate-700">(Ký, ghi rõ họ tên và đóng dấu)</p>
             <div className="h-24" />
             {partyARepresentative && <p className="font-bold">{partyARepresentative}</p>}
           </div>
           <div>
             <p className="font-bold uppercase">ĐẠI DIỆN BÊN B</p>
-            <p className="text-xs italic text-slate-600">(Ký, ghi rõ họ tên và đóng dấu)</p>
+            <p className="text-[12pt] italic text-slate-700">(Ký, ghi rõ họ tên và đóng dấu)</p>
             <div className="h-24" />
             {partyBRepresentative && <p className="font-bold">{partyBRepresentative}</p>}
           </div>
@@ -794,85 +793,85 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
             pageBreakBeforeAttachment ? 'print:break-before-page print:pt-0' : 'print:pt-6'
           }`}
         >
-          <div className="font-sans">
+          <div className="font-times">
             <div className="flex justify-between items-start border-b-2 border-orange-500 pb-4 mb-6">
               <div>
-                <h3 className="text-base font-black text-slate-900 uppercase">{partyBName}</h3>
-                <p className="text-xs text-slate-700 mt-0.5">Xưởng in / Địa chỉ: {partyBAddress}</p>
-                {partyBEmail && <p className="text-xs text-slate-700">Email: {partyBEmail}</p>}
+                <h3 className="text-[13.5pt] font-bold text-slate-900 uppercase">{partyBName}</h3>
+                <p className="text-[12pt] text-slate-800 mt-0.5">Xưởng in / Địa chỉ: {partyBAddress}</p>
+                {partyBEmail && <p className="text-[12pt] text-slate-800">Email: {partyBEmail}</p>}
               </div>
               <div className="text-right">
-                <p className="text-lg font-black text-orange-500 uppercase">BẢNG BÁO GIÁ</p>
-                <p className="text-xs font-bold font-mono text-slate-800">{orderCode || 'CHƯA CHỌN ĐƠN'}</p>
+                <p className="text-[14pt] font-bold text-orange-600 uppercase">BẢNG BÁO GIÁ</p>
+                <p className="text-[12pt] font-bold text-slate-800">{orderCode || 'CHƯA CHỌN ĐƠN'}</p>
               </div>
             </div>
 
             <div className="text-center mb-5">
-              <h4 className="text-base font-black uppercase text-slate-900">
+              <h4 className="text-[14pt] font-bold uppercase text-slate-900">
                 PHỤ LỤC HỢP ĐỒNG: BẢNG BÁO GIÁ ĐÍNH KÈM
               </h4>
-              <p className="text-xs italic text-slate-600 mt-0.5">
+              <p className="text-[12pt] italic text-slate-700 mt-0.5">
                 (Kèm theo {contractType === 'principle' ? 'Hợp đồng nguyên tắc' : 'Hợp đồng in ấn'} số:{' '}
                 <span className="font-bold">{contractNumber}</span>)
               </p>
             </div>
 
-            <div className="mb-5 text-sm space-y-1 text-slate-900">
+            <div className="mb-5 text-[13pt] space-y-1 text-slate-900">
               <p>
-                <span className="font-medium">Khách hàng (Bên A):</span>{' '}
+                <span className="font-normal">Khách hàng (Bên A):</span>{' '}
                 <span className="font-bold">{partyAName || '---'}</span>
-                {partyAPhone ? <span className="ml-4 font-semibold">· SĐT: {partyAPhone}</span> : null}
+                {partyAPhone ? <span className="ml-4 font-bold">· SĐT: {partyAPhone}</span> : null}
               </p>
               {partyAAddress && (
                 <p>
-                  <span className="font-medium">Địa chỉ:</span> <span className="font-semibold">{partyAAddress}</span>
+                  <span className="font-normal">Địa chỉ:</span> <span className="font-bold">{partyAAddress}</span>
                 </p>
               )}
               {partyATaxId && (
                 <p>
-                  <span className="font-medium">Mã số thuế:</span> <span className="font-semibold font-mono">{partyATaxId}</span>
+                  <span className="font-normal">Mã số thuế:</span> <span className="font-bold">{partyATaxId}</span>
                 </p>
               )}
             </div>
 
-            <table className="w-full border-collapse border border-slate-300 text-sm mb-5">
+            <table className="w-full border-collapse border border-slate-400 text-[12pt] leading-[1.35] mb-5">
               <thead>
                 <tr className="bg-slate-100 text-slate-900">
-                  <th className="border border-slate-300 py-2.5 px-2 text-center font-bold w-[6%]">STT</th>
-                  <th className="border border-slate-300 py-2.5 px-3 text-left font-bold w-[40%]">Hạng mục / Quy cách in ấn</th>
-                  <th className="border border-slate-300 py-2.5 px-2 text-center font-bold w-[10%]">ĐVT</th>
-                  <th className="border border-slate-300 py-2.5 px-2 text-center font-bold w-[10%]">SL</th>
-                  <th className="border border-slate-300 py-2.5 px-3 text-right font-bold w-[16%]">Đơn giá</th>
-                  <th className="border border-slate-300 py-2.5 px-3 text-right font-bold w-[18%]">Thành tiền</th>
+                  <th className="border border-slate-400 py-2 px-2 text-center font-bold w-[6%]">STT</th>
+                  <th className="border border-slate-400 py-2 px-3 text-left font-bold w-[40%]">Hạng mục / Quy cách in ấn</th>
+                  <th className="border border-slate-400 py-2 px-2 text-center font-bold w-[10%]">ĐVT</th>
+                  <th className="border border-slate-400 py-2 px-2 text-center font-bold w-[10%]">SL</th>
+                  <th className="border border-slate-400 py-2 px-3 text-right font-bold w-[16%]">Đơn giá</th>
+                  <th className="border border-slate-400 py-2 px-3 text-right font-bold w-[18%]">Thành tiền</th>
                 </tr>
               </thead>
               <tbody>
                 {quotationSnapshot.items.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="border border-slate-300 py-6 text-center text-slate-400 italic">
+                    <td colSpan={6} className="border border-slate-400 py-6 text-center text-slate-500 italic">
                       Chưa chọn báo giá / đơn hàng để trích xuất hạng mục
                     </td>
                   </tr>
                 ) : (
                   quotationSnapshot.items.map((item, idx) => (
                     <tr key={idx}>
-                      <td className="border border-slate-300 py-2.5 px-2 text-center font-semibold tabular-nums">
+                      <td className="border border-slate-400 py-2 px-2 text-center font-bold tabular-nums">
                         {idx + 1}
                       </td>
-                      <td className="border border-slate-300 py-2.5 px-3">
+                      <td className="border border-slate-400 py-2 px-3">
                         <p className="font-bold text-slate-900">{item.name}</p>
                         {item.printingInfo && (
-                          <p className="text-xs text-slate-600 italic mt-0.5">{item.printingInfo}</p>
+                          <p className="text-[11.5pt] text-slate-700 italic mt-0.5">{item.printingInfo}</p>
                         )}
                       </td>
-                      <td className="border border-slate-300 py-2.5 px-2 text-center">{item.unit || 'Cái'}</td>
-                      <td className="border border-slate-300 py-2.5 px-2 text-center font-semibold tabular-nums">
+                      <td className="border border-slate-400 py-2 px-2 text-center">{item.unit || 'Cái'}</td>
+                      <td className="border border-slate-400 py-2 px-2 text-center font-bold tabular-nums">
                         {item.quantity}
                       </td>
-                      <td className="border border-slate-300 py-2.5 px-3 text-right tabular-nums">
+                      <td className="border border-slate-400 py-2 px-3 text-right tabular-nums">
                         {formatVND(item.price)}
                       </td>
-                      <td className="border border-slate-300 py-2.5 px-3 text-right font-bold tabular-nums">
+                      <td className="border border-slate-400 py-2 px-3 text-right font-bold tabular-nums">
                         {formatVND(item.quantity * item.price)}
                       </td>
                     </tr>
@@ -881,33 +880,33 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
               </tbody>
             </table>
 
-            <div className="flex flex-col items-end text-sm space-y-1.5 mb-8">
-              <div className="w-72 flex justify-between">
-                <span className="font-medium text-slate-700">Tạm tính:</span>
+            <div className="flex flex-col items-end text-[13pt] space-y-1 mb-8">
+              <div className="w-80 flex justify-between">
+                <span className="text-slate-800">Tạm tính:</span>
                 <span className="font-bold tabular-nums">{formatVND(quotationSnapshot.subTotal)}</span>
               </div>
-              <div className="w-72 flex justify-between">
-                <span className="font-medium text-slate-700">Thuế VAT ({quotationSnapshot.vatRate}%):</span>
+              <div className="w-80 flex justify-between">
+                <span className="text-slate-800">Thuế VAT ({quotationSnapshot.vatRate}%):</span>
                 <span className="font-bold tabular-nums">{formatVND(quotationSnapshot.vatAmount)}</span>
               </div>
-              <div className="w-72 flex justify-between pt-2 border-t-2 border-slate-900 text-base font-black">
+              <div className="w-80 flex justify-between pt-2 border-t-2 border-slate-900 text-[13.5pt] font-bold">
                 <span>TỔNG CỘNG:</span>
                 <span className="tabular-nums">{formatVND(quotationSnapshot.totalAmount)}</span>
               </div>
-              <p className="text-xs italic text-slate-700 pt-1 text-right">
-                Bằng chữ: <span className="font-semibold">{numberToVietnameseWords(quotationSnapshot.totalAmount)}</span>
+              <p className="text-[12.5pt] italic text-slate-800 pt-1 text-right">
+                Bằng chữ: <span className="font-bold">{numberToVietnameseWords(quotationSnapshot.totalAmount)}</span>
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-8 pt-4 text-center text-sm">
+            <div className="grid grid-cols-2 gap-8 pt-4 text-center text-[13pt]">
               <div>
                 <p className="font-bold uppercase">XÁC NHẬN CỦA BÊN A</p>
-                <p className="text-xs italic text-slate-500">(Ký, ghi rõ họ tên và đóng dấu)</p>
+                <p className="text-[12pt] italic text-slate-700">(Ký, ghi rõ họ tên và đóng dấu)</p>
                 <div className="h-20" />
               </div>
               <div>
                 <p className="font-bold uppercase">XÁC NHẬN CỦA BÊN B</p>
-                <p className="text-xs italic text-slate-500">(Ký, ghi rõ họ tên và đóng dấu)</p>
+                <p className="text-[12pt] italic text-slate-700">(Ký, ghi rõ họ tên và đóng dấu)</p>
                 <div className="h-20" />
               </div>
             </div>
