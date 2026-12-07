@@ -660,19 +660,30 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
   };
 
   const renderContractFooterRow = (subtitle?: string) => (
-    <tfoot className="table-footer-group">
-      <tr>
-        <td className="pt-4">
-          <div className="border-t border-slate-300 pt-1.5 flex justify-between items-center text-[9.5pt] text-slate-600 font-times">
-            <span>
-              Số hợp đồng: <span className="font-bold text-slate-800">{contractNumber || '.../HĐ-AVS'}</span>
-              {subtitle ? ` · ${subtitle}` : ''}
-            </span>
-            <span>{orderCode ? `Mã BG/ĐH: ${orderCode}` : partyBName}</span>
-          </div>
-        </td>
-      </tr>
-    </tfoot>
+    <>
+      {/* Footer hiển thị trên màn hình xem trước */}
+      <tfoot className="print:hidden">
+        <tr>
+          <td className="pt-4">
+            <div className="border-t border-slate-300 pt-1.5 flex justify-between items-center text-[9.5pt] text-slate-600 font-times">
+              <span>
+                Số hợp đồng: <span className="font-bold text-slate-800">{contractNumber || '.../HĐ-AVS'}</span>
+                {subtitle ? ` · ${subtitle}` : ''}
+              </span>
+              <span>{orderCode ? `Mã BG/ĐH: ${orderCode}` : partyBName}</span>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+      {/* Vùng chừa trống cuối mỗi trang in để nội dung không đè lên footer cố định */}
+      <tfoot className="hidden print:table-footer-group">
+        <tr>
+          <td>
+            <div className="h-[14mm]" />
+          </td>
+        </tr>
+      </tfoot>
+    </>
   );
 
   const renderContractDocument = (forPrintModal = false) => (
@@ -981,6 +992,19 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
             </tbody>
             {renderContractFooterRow('Phụ lục Bảng báo giá đính kèm')}
           </table>
+        </div>
+      )}
+
+      {/* Footer cố định tại vị trí cuối cùng của mỗi trang giấy khi in */}
+      {forPrintModal && (
+        <div className="hidden print:block contract-print-footer px-[10mm] pb-[2mm] pt-1 bg-white font-times">
+          <div className="border-t border-slate-400 pt-1.5 flex justify-between items-center text-[9.5pt] text-slate-700">
+            <span>
+              Số hợp đồng: <span className="font-bold text-slate-900">{contractNumber || '.../HĐ-AVS'}</span> ·{' '}
+              {contractType === 'principle' ? 'Hợp đồng Nguyên tắc' : 'Hợp đồng in ấn'}
+            </span>
+            <span>{orderCode ? `Mã BG/ĐH: ${orderCode}` : partyBName}</span>
+          </div>
         </div>
       )}
     </div>
@@ -1727,7 +1751,7 @@ export const ContractsPage: React.FC<ContractsPageProps> = ({
 
       {/* Full-Screen Print Preview Modal */}
       {isPrintModalOpen && (
-        <div className="fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 print:p-0 print:bg-white print:static print:block print-modal-container">
+        <div className="fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-sm print:backdrop-blur-none flex items-center justify-center p-4 print:p-0 print:bg-white print:static print:block print-modal-container">
           <div className="bg-white w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl flex flex-col print:shadow-none print:max-h-none print:rounded-none print:overflow-visible print-modal-content">
             <div className="p-5 border-b border-slate-100 flex justify-between items-center print:hidden print-modal-header">
               <div>
